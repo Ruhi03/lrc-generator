@@ -1,0 +1,25 @@
+services:
+  lrc-generator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    init: true
+    working_dir: /workspace
+    gpus: all
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - .:/workspace
+      - model-cache:/home/developer/.cache/huggingface
+    environment:
+      HF_HOME: /home/developer/.cache/huggingface
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      TOKENIZERS_PARALLELISM: "false"
+    stdin_open: true
+    tty: true
+    command: ["sleep", "infinity"]
+
+volumes:
+  model-cache:

@@ -1,0 +1,10 @@
+# Python 3.11. Dockerfile installs CUDA 12.8 wheels for torch/torchaudio first.
+# forced_align is removed in torchaudio >= 2.9: keep these versions paired.
+torch==2.8.0
+torchaudio==2.8.0
+transformers==4.56.2
+huggingface-hub==0.35.3
+sentencepiece==0.2.1
+numpy==2.2.6
+soundfile==0.13.1
+fastapi[standard]
