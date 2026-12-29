@@ -34,7 +34,7 @@ import math
 import threading
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, BinaryIO
 
 from .alignment import LyricSync, align_lyrics, prepare_targets
 from .audio import read_audio
@@ -88,10 +88,11 @@ class LRCGenerator:
             )
         return self._model
 
-    def generate(self, audio_path: str | Path, lyrics_path: str | Path | None = None,
+    def generate(self, audio_path: str | Path | BinaryIO, lyrics_path: str | Path | None = None,
                  *, lyrics: Any = None) -> list[LyricSync]:
         """Return one {text, start, end} object per nonblank input line.
 
+        Pass a WAV path or an open, seekable binary stream at its start.
         Supply exactly one of lyrics_path or lyrics. No disk output is performed.
         Raises ValueError for invalid input; model/download failures propagate.
         """

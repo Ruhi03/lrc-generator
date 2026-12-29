@@ -1,15 +1,16 @@
 """Load and resample vocal WAV files on demand."""
 
 from pathlib import Path
+from typing import BinaryIO
 
 
-def read_audio(path: str | Path, *, sample_rate: int, max_audio_seconds: float):
+def read_audio(path: str | Path | BinaryIO, *, sample_rate: int, max_audio_seconds: float):
     import numpy as np
     import soundfile as sf
     import torch
     import torchaudio.functional as F
 
-    with sf.SoundFile(str(path)) as source:
+    with sf.SoundFile(str(path) if isinstance(path, Path) else path) as source:
         if source.format not in {"WAV", "WAVEX", "RF64"}:
             raise ValueError("Input audio must be WAV")
         duration = source.frames / source.samplerate
