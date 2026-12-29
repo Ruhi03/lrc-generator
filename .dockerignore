@@ -1,4 +1,4 @@
 # Only dependency metadata is needed to build this development image.
 *
 !Dockerfile
-!requirement.txt
+!requirements.txt

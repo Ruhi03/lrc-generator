@@ -14,8 +14,8 @@ RUN python -m pip install --no-cache-dir \
     torch==2.8.0 torchaudio==2.8.0 \
     --index-url https://download.pytorch.org/whl/cu128
 
-COPY requirement.txt /tmp/requirement.txt
-RUN python -m pip install --no-cache-dir -r /tmp/requirement.txt
+COPY requirements.txt /tmp/requirements.txt
+RUN python -m pip install --no-cache-dir -r /tmp/requirements.txt
 
 RUN useradd --create-home --uid 1000 --shell /bin/bash developer \
     && mkdir -p /workspace /home/developer/.cache/huggingface \

@@ -1,4 +1,4 @@
-"""Run with vocals.wav and lyrics.txt placed alongside this script."""
+"""Run python -m examples.generate with vocals.wav and lyrics.txt in the project root."""
 
 import json
 import logging
@@ -9,10 +9,10 @@ from lrc_generator import LRCGenerator
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    directory = Path(__file__).resolve().parent
+    directory = Path(__file__).resolve().parents[1]
 
     generator = LRCGenerator()
-    result = generator.generate("./vocals.wav", "./lyrics.txt")
+    result = generator.generate(directory / "vocals.wav", directory / "lyrics.txt")
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
