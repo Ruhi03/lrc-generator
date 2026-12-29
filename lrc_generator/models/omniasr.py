@@ -12,6 +12,7 @@ import time
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from ..errors import InvalidAudio
 from .converter import convert_state_dict
 
 if TYPE_CHECKING:
@@ -101,5 +102,5 @@ class OmniASR:
                 logging.info("Audio analyzed: %.1f / %.1f seconds", right / self.SAMPLE_RATE,
                              n / self.SAMPLE_RATE)
         if not pieces:
-            raise ValueError("Audio is too short to analyze")
+            raise InvalidAudio("Audio is too short to analyze")
         return torch.cat(pieces, dim=1), torch.cat(times)

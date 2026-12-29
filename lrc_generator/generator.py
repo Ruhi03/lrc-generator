@@ -38,6 +38,7 @@ from typing import Any, BinaryIO
 
 from .alignment import LyricSync, align_lyrics, prepare_targets
 from .audio import read_audio
+from .errors import ModelLoadError
 from .lyrics import parse_lyrics, read_lyrics
 from .models.omniasr import OmniASR
 
@@ -83,9 +84,12 @@ class LRCGenerator:
     def _get_model(self) -> OmniASR:
         """Load once while generate holds the instance lock."""
         if self._model is None:
-            self._model = OmniASR.load(
-                device=self.device, revision=self.revision, local_files_only=self.local_files_only
-            )
+            try:
+                self._model = OmniASR.load(
+                    device=self.device, revision=self.revision, local_files_only=self.local_files_only
+                )
+            except Exception as exc:
+                raise ModelLoadError("Unable to initialize the alignment model") from exc
         return self._model
 
     def generate(self, audio_path: str | Path | BinaryIO, lyrics_path: str | Path | None = None,
@@ -94,7 +98,7 @@ class LRCGenerator:
 
         Pass a WAV path or an open, seekable binary stream at its start.
         Supply exactly one of lyrics_path or lyrics. No disk output is performed.
-        Raises ValueError for invalid input; model/download failures propagate.
+        Raises ValueError for invalid input; model initialization raises ModelLoadError.
         """
         if (lyrics_path is None) == (lyrics is None):
             raise ValueError("Supply exactly one of lyrics_path or lyrics")

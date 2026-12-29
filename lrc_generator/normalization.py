@@ -2,6 +2,8 @@
 
 import unicodedata
 
+from .errors import InvalidLyrics, UnsupportedCharacter
+
 _VOWEL_GROUPS = {
     "あ": "ぁあかがさざただなはばぱまゃやらゎわ",
     "い": "ぃいきぎしじちぢにひびぴみりゐ",
@@ -43,9 +45,11 @@ def build_targets(
             else:
                 ids.append(token)
         if unsupported:
-            raise ValueError(f"Line {index}: unsupported characters {sorted(unsupported)!r}; "
-                             "use a phonetic spelling for alignment")
+            raise UnsupportedCharacter(
+                f"Line {index}: unsupported characters {sorted(unsupported)!r}; "
+                "use a phonetic spelling for alignment"
+            )
         if first == len(ids):
-            raise ValueError(f"Line {index} has no alignable characters")
+            raise InvalidLyrics(f"Line {index} has no alignable characters")
         ranges.append((first, len(ids)))
     return ids, ranges
