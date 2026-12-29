@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, TypedDict
 
+from .errors import InvalidAudio
 from .normalization import build_targets
 
 if TYPE_CHECKING:
@@ -48,7 +49,7 @@ def align_lyrics(
     targets = torch.tensor([ids], dtype=torch.int32)
     minimum = len(ids) + sum(a == b for a, b in zip(ids, ids[1:]))
     if emission.shape[1] < minimum:
-        raise ValueError("Audio is too short for these lyrics (including repeated characters)")
+        raise InvalidAudio("Audio is too short for these lyrics (including repeated characters)")
     if not torch.isfinite(emission).all():
         raise RuntimeError("Model produced non-finite probabilities")
     path, scores = F.forced_align(emission, targets, blank=0)

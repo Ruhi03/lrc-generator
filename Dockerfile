@@ -22,7 +22,10 @@ RUN useradd --create-home --uid 1000 --shell /bin/bash developer \
     && chown -R developer:developer /workspace /home/developer/.cache
 
 WORKDIR /workspace
+COPY api/ ./api/
+COPY lrc_generator/ ./lrc_generator/
+COPY third_party/LICENSE-Everyric2.txt third_party/NOTICE ./third_party/
 USER developer
 
-# Development container: downloading models and inference are explicit actions.
-CMD ["sleep", "infinity"]
+# One process shares a single model and inference lock.
+CMD ["python", "-m", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

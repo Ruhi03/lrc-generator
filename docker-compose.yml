@@ -1,3 +1,5 @@
+name: lrc-generator-api
+
 services:
   lrc-generator:
     build:
@@ -17,9 +19,12 @@ services:
       OMP_NUM_THREADS: "4"
       MKL_NUM_THREADS: "4"
       TOKENIZERS_PARALLELISM: "false"
-    stdin_open: true
-    tty: true
-    command: ["sleep", "infinity"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
 
 volumes:
   model-cache:

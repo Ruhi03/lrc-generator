@@ -1,4 +1,8 @@
-# Only dependency metadata is needed to build this development image.
+# Exclude local samples, results and development files.
 *
 !Dockerfile
 !requirements.txt
+!api/**/*.py
+!lrc_generator/**/*.py
+!third_party/LICENSE-Everyric2.txt
+!third_party/NOTICE
