@@ -1,5 +1,7 @@
 LRC-Generator-mac/*
 third_party/*
+!third_party/LICENSE-Everyric2.txt
+!third_party/NOTICE
 
 lyrics.txt
 vocals.wav
