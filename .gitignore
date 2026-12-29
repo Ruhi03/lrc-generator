@@ -9,3 +9,5 @@ baseline.cuda.json
 
 __pycache__/
 *.pyc
+
+/docker-compose.override.yml
