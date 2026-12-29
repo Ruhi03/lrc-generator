@@ -3,3 +3,7 @@ third_party/*
 
 lyrics.txt
 vocals.wav
+baseline.cuda.json
+
+__pycache__/
+*.pyc
